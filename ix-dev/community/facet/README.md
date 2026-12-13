@@ -1,5 +1,14 @@
 # Facet
 
-[Facet](https://github.com/jesposito/Facet) is a self-hosted personal website and portfolio builder. Store your projects, work history, and writing once, then publish pages with the content each audience needs.
+[Facet](https://github.com/jesposito/Facet) lets you publish a personal website and portfolio.
+You can share selected projects with a client or send a recruiter an unlisted link to your resume.
 
-Set the admin email and app URL on install. Read the first-run credentials from a container shell as described in the [Facet setup guide](https://github.com/jesposito/Facet/blob/main/docs/SETUP.md#first-login). Back up both storage datasets. For host paths, grant UID and GID 1000 write access to each folder.
+For the first login, open the Facet container shell and run **cat /data/.admin-credentials**.
+Sign in through the Admin portal, change the password in Settings and delete the credentials file.
+
+Back up both datasets together. Data contains the database and encryption key.
+Uploads contains your images and documents. For host paths, give the configured user
+and group write access to both directories before starting Facet.
+
+If you use a reverse proxy, set App URL to the public address. Forward requests to the
+published WebUI port, or to port 8080 if the proxy shares a Docker network with Facet.

@@ -1,0 +1,51 @@
+resources:
+  limits:
+    cpus: 1.0
+    memory: 1024
+
+TZ: Pacific/Auckland
+
+facet:
+  admin_email: owner@example.com
+  app_url: https://portfolio.example.com/
+  additional_envs:
+    - name: FACET_HEALTH_TIMEOUT
+      value: "45"
+
+run_as:
+  user: 1001
+  group: 1002
+
+network:
+  web_port:
+    bind_mode: exposed
+    port_number: 30659
+
+ix_volumes:
+  data: /opt/tests/mnt/facet/custom/data
+  uploads: /opt/tests/mnt/facet/custom/uploads
+  extra: /opt/tests/mnt/facet/custom/extra
+
+storage:
+  data:
+    type: ix_volume
+    ix_volume_config:
+      dataset_name: data
+      create_host_path: true
+  uploads:
+    type: ix_volume
+    ix_volume_config:
+      dataset_name: uploads
+      create_host_path: true
+  additional_storage:
+    - type: ix_volume
+      mount_path: /extra
+      ix_volume_config:
+        dataset_name: extra
+        create_host_path: true
+
+labels:
+  - key: com.example.role
+    value: portfolio
+    containers:
+      - facet
